@@ -1,0 +1,176 @@
+# Phase 01 — Functional Thinking
+
+## Lesson 1.1: Imperative vs Declarative Programming
+
+### Learning Objectives
+
+Understand the difference between imperative and declarative programming and learn how to express data transformations using Python list comprehensions.
+
+### 1. Imperative Programming
+
+Imperative programming describes **how to perform a task** through explicit instructions.
+
+Example:
+
+```python
+numbers = [1, 2, 3, 4, 5, 6]
+result = []
+
+for number in numbers:
+    if number % 2 == 0:
+        result.append(number * 2)
+```
+
+Key characteristics:
+- Explicit iteration.
+- Step-by-step instructions.
+- Manual result collection.
+- Explicit state modification.
+
+### 2. Declarative Programming
+
+Declarative programming describes **what result we want** rather than specifying every execution step.
+
+Example:
+
+```python
+numbers = [1, 2, 3, 4, 5, 6]
+
+result = [
+    number * 2
+    for number in numbers
+    if number % 2 == 0
+]
+```
+
+Key characteristics:
+- Expresses the desired transformation.
+- Uses comprehensions and other declarative constructs.
+- Reduces explicit control flow.
+- Often improves readability.
+
+### 3. Important Python Concepts
+
+#### List Comprehensions
+
+General syntax:
+
+```python
+[expression for item in iterable if condition]
+```
+
+Components:
+
+- `expression`: What to do with each selected element.
+- `item`: Current element.
+- `iterable`: Collection being processed.
+- `condition`: Optional filtering condition.
+
+#### Filtering and Transformation
+
+Filtering selects elements that satisfy a condition.
+
+Transformation produces new values from selected elements.
+
+Both operations can be combined in one list comprehension.
+
+### 4. Practical Exercises
+
+#### Exercise 1 — Transform Numbers
+
+Filter even numbers and multiply each by two.
+
+```python
+numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+doubled_evens = [
+    num * 2
+    for num in numbers
+    if num % 2 == 0
+]
+```
+
+Expected output:
+
+```python
+[4, 8, 12, 16, 20]
+```
+
+#### Exercise 2 — Filter Employees
+
+Select employees earning at least 5000.
+
+```python
+high_earners = [
+    employee["name"]
+    for employee in employees
+    if employee["salary"] >= 5000
+]
+```
+
+Expected output:
+
+```python
+["Ahmed", "Mohamed", "Omar"]
+```
+
+#### Exercise 3 — Calculate Discounted Prices
+
+Apply a 10% discount to all prices.
+
+```python
+DISCOUNT = 0.10
+
+discounted_prices = [
+    round(price * (1 - DISCOUNT))
+    for price in prices
+]
+```
+
+Expected output:
+
+```python
+[90, 180, 270, 360, 450]
+```
+
+#### Exercise 4 — Employee Salary Processing
+
+Select IT employees earning at least 5000 and return their names in uppercase.
+
+```python
+result = [
+    employee["name"].upper()
+    for employee in employees
+    if employee["salary"] >= 5000
+    and employee["department"] == "IT"
+]
+```
+
+Expected output:
+
+```python
+["AHMED", "OMAR"]
+```
+
+### 5. Key Takeaways
+
+- Imperative programming focuses on how to perform operations.
+- Declarative programming focuses on the desired result.
+- List comprehensions provide a concise declarative approach.
+- Filtering and transformation can be combined.
+- Declarative syntax does not automatically mean functional programming.
+- Avoid unnecessary mutation of existing collections.
+
+### 6. Completion Checklist
+
+- [x] Understand imperative programming.
+- [x] Understand declarative programming.
+- [x] Compare both approaches.
+- [x] Practice list comprehensions.
+- [x] Combine multiple filtering conditions.
+- [x] Transform collection elements.
+- [ ] Complete Lesson 1.2 — What Is Functional Programming?
+
+---
+
+**Next Lesson:** Lesson 1.2 — What Is Functional Programming?
