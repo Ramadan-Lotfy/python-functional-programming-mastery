@@ -244,3 +244,126 @@ Here, `add_one` executes before `double`.
 - Closures preserve access to enclosing variables.
 - Immutability helps avoid unintended modifications.
 - Function composition builds larger operations from smaller functions.
+
+## Lesson 1.3: Functions as First-Class Citizens
+
+### Learning Objectives
+
+Understand how Python treats functions as ordinary objects and how to use functions as data.
+
+### 1. Function References vs Function Calls
+
+A function reference points to the function object without executing it.
+
+```python
+def greet() -> str:
+    return "Hello, Python!"
+
+greet_func = greet
+
+print(greet_func())
+```
+
+- `greet` references the function.
+- `greet()` executes the function.
+- `greet_func` references the same function object.
+
+### 2. Functions as Callbacks
+
+A callback is a function passed as an argument to another function.
+
+```python
+from collections.abc import Callable
+
+def calculate(
+    number: int,
+    operation: Callable[[int], int]
+) -> int:
+    return operation(number)
+```
+
+Example:
+
+```python
+calculate(3, square)  # 9
+calculate(3, cube)    # 27
+```
+
+### 3. Storing Functions in Dictionaries
+
+Functions can be stored in dictionaries to create dispatch tables.
+
+```python
+operations = {
+    "add": add,
+    "subtract": subtract,
+    "multiply": multiply,
+}
+```
+
+The selected function can be called dynamically:
+
+```python
+operation = operations.get("add")
+
+if operation is None:
+    raise ValueError("Unknown operation")
+
+result = operation(10, 5)
+```
+
+This pattern is useful for command handlers, operation registries, and configurable application behavior.
+
+### 4. Callable Type Hints
+
+Python provides `Callable` to describe function parameters.
+
+```python
+from collections.abc import Callable
+
+def apply_twice(
+    number: int,
+    operation: Callable[[int], int]
+) -> int:
+    return operation(operation(number))
+```
+
+`Callable[[int], int]` means:
+- Accepts one integer argument.
+- Returns an integer.
+
+### 5. Applying Functions Repeatedly
+
+Functions can be composed by passing the result of one function into another.
+
+```python
+def increment(number: int) -> int:
+    return number + 1
+
+def apply_twice(
+    number: int,
+    operation: Callable[[int], int]
+) -> int:
+    return operation(operation(number))
+
+apply_twice(5, increment)  # 7
+```
+
+### Exercises Completed
+
+- [x] Assign a function to another variable and call it.
+- [x] Pass functions as callback arguments.
+- [x] Store functions in a dictionary.
+- [x] Handle unknown operation names with `ValueError`.
+- [x] Use `Callable` type hints.
+- [x] Apply a function repeatedly.
+
+### Key Takeaways
+
+- Functions are first-class objects in Python.
+- A function reference is different from a function call.
+- Callbacks allow behavior to be passed into other functions.
+- Dictionaries can map operation names to functions.
+- `Callable` provides useful type information for function parameters.
+- Higher-order functions make behavior reusable and configurable.
+
