@@ -173,4 +173,74 @@ Expected output:
 
 ---
 
-**Next Lesson:** Lesson 1.2 — What Is Functional Programming?
+## Lesson 1.2: What Is Functional Programming?
+
+### Core Concepts
+
+#### 1. Pure Functions
+A pure function:
+- Always returns the same output for the same input.
+- Does not produce observable side effects.
+- Does not depend on mutable external state.
+
+#### 2. Immutability
+Instead of modifying existing data, create and return new data.
+
+Example:
+
+```python
+def add_product(products, new_product):
+    return [*products, new_product]
+```
+
+The original list remains unchanged.
+
+#### 3. Functions as First-Class Citizens
+Functions are values in Python. They can be:
+- Assigned to variables.
+- Passed as arguments.
+- Returned from other functions.
+- Stored in collections.
+
+#### 4. Higher-Order Functions
+A higher-order function accepts another function as an argument or returns a function.
+
+```python
+def execute_operation(operation, a, b):
+    return operation(a, b)
+```
+
+#### 5. Closures
+A closure is an inner function that retains access to variables from its enclosing scope.
+
+```python
+def create_multiplier(factor):
+    def multiplier(number):
+        return number * factor
+    return multiplier
+```
+
+#### 6. Function Composition
+Composition combines functions to create a larger operation.
+
+```python
+def process(number):
+    return double(add_one(number))
+```
+
+Here, `add_one` executes before `double`.
+
+### Exercises Completed
+
+- [x] Pass functions as arguments.
+- [x] Return functions from other functions.
+- [x] Create a new list without modifying the original.
+- [x] Compose multiple functions.
+
+### Key Takeaways
+
+- Functions are objects in Python.
+- Higher-order functions enable reusable behavior.
+- Closures preserve access to enclosing variables.
+- Immutability helps avoid unintended modifications.
+- Function composition builds larger operations from smaller functions.
